@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Catalogue de<br>Formations Tech</h1>
+    <p>Développez vos compétences avec nos formations intensives, dispensées par des experts du secteur.</p>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">{{ formations|length }}</div>
+            <div class="stat-label">Formations</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Apprenants</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">95%</div>
+            <div class="stat-label">Satisfaction</div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <div class="status-bar">
+        <div class="dot"></div>
+        Application en ligne · Déployée via Docker &amp; GitHub Actions CI/CD
+    </div>
+
+    <div class="section-header">
+        <h2>Toutes les formations</h2>
+        <span class="count-badge">{{ formations|length }}</span>
+    </div>
+
+    <div class="grid">
+        {% for f in formations %}
+        <div class="card">
+            <span class="card-icon">{{ f.icon }}</span>
+            <div class="card-title">{{ f.titre }}</div>
+            <div class="card-desc">{{ f.description }}</div>
+            <div class="card-meta">
+                <span class="tag tag-duration">⏱ {{ f.duree }}</span>
+                <span class="tag tag-level {% if f.niveau == 'Avancé' %}avance{% elif f.niveau == 'Débutant' %}debutant{% endif %}">
+                    {{ f.niveau }}
+                </span>
+            </div>
+            <button class="btn">S'inscrire →</button>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}
